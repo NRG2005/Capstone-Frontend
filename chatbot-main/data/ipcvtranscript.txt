@@ -1,0 +1,265 @@
+[00:00 - 00:21] So, I guess we are at class 19 based on our reckoning and we will start off with something
+[00:21 - 00:23] that is super interesting.
+[00:23 - 00:30] So, a couple of things that we covered in morphological processing, I just wanted to...
+[00:30 - 00:39] Okay, so in morphological processing we talked about some algorithms.
+[00:39 - 00:46] Whatever we have studied as basic processing and some of the algorithms from the text, we
+[00:46 - 00:53] can extend this to make it work for other questions that we have not specifically discussed.
+[00:53 - 00:59] For example, if you were to count, so I have just taken rice grains image, so let us just
+[00:59 - 01:01] assume this is rice.it.
+[01:01 - 01:07] If you have to count how many rice grains there are in the image, should we count these
+[01:07 - 01:08] as the questions.
+[01:08 - 01:15] So, portions, let us say there is a portion of the rice grain or this to be included in the
+[01:15 - 01:16] account or not.
+[01:16 - 01:19] No, because it is not an entire rice grain.
+[01:19 - 01:25] So, how can we clean this up, what can we do about this, how do we remove those rice
+[01:25 - 01:31] grains, should we erode, read in ceiling or something else.
+[01:31 - 01:37] Okay, so we can extract out connected components, those are connected components, right.
+[01:37 - 01:44] We can extract out all the connected components, any connected component that shares a, you
+[01:44 - 01:49] know, common region with the borders of the image can be cleared out, right.
+[01:49 - 01:54] So, this is the borders, you know how to find the image borders.
+[01:54 - 02:01] So, whatever is the first column, first row, last column, last row, if it is part of the
+[02:01 - 02:07] connected components, it is extracted out for the rice image, then we can clear it out.
+[02:07 - 02:15] So, there is something called, okay, there is a library function.
+[02:15 - 02:21] So, clear borders is an option within BWMAR for in clear borders.
+[02:21 - 02:28] So, this does it for you, but you know what could be underneath this rice as an algorithm
+[02:28 - 02:33] or a technique or if you have to write down this, if using all the basic steps that we
+[02:33 - 02:34] saw earlier.
+[02:34 - 02:40] If you have a scenario with, okay, some salt and pepper noise, what can we do to denoise?
+[02:40 - 02:44] Median filter, same thing can be applied, yes, anything else.
+[02:44 - 02:49] So, when you say median filter, in the case of grayscale images, we median filter
+[02:49 - 02:55] made sense, in the case of black and white images, so these are sprinkling of either black
+[02:55 - 03:00] or white dots, we can actually use something called the majority function.
+[03:00 - 03:05] Okay, works very similar to median filtering except with just counting pixels.
+[03:05 - 03:09] So, what would majority look like that?
+[03:09 - 03:15] It is a three cross three structuring elements and this morphological operation is defined
+[03:15 - 03:22] as you center this at a pixel, I would more neighbors in that nine neighborhood happen
+[03:22 - 03:29] to be white, then make the center pixel white, otherwise make it black, same as median filter,
+[03:29 - 03:32] exactly the same but apply to black and white images.
+[03:32 - 03:39] So, there is this majority operation that can be used in the context of morphological
+[03:39 - 03:45] operations. So, you will see some of these finding the centroid, how do we do that?
+[03:45 - 03:52] Let us say that there is, I want to find the centroid of, I want to use, I want to see where
+[03:52 - 03:58] the star is present and find its centroid, tap out the connected components and find its
+[03:58 - 04:04] centroid, how do I do that? You can use hit on this transform to figure out how many stars
+[04:04 - 04:09] are present in the image. So, extract out the connected components, you can use connected
+[04:09 - 04:16] components and how would you find the centroid of connected components. So, finding the centroid,
+[04:16 - 04:20] what is the centroid? Once you extract the connected components,
+[04:20 - 04:25] averaging all the x coordinates, averaging all the y coordinates gives you the centroid.
+[04:25 - 04:33] So, there is an extract BW morph, allows you to extract the centroid. For the extracted shape,
+[04:33 - 04:41] is it a circle or is it close to a circle or is it not a circle? Okay, so we can find what is
+[04:41 - 04:47] known as eccentricity and so on. So, there are a lot of region properties like what is the area,
+[04:47 - 04:53] what is the perimeter, centroid of course, what is the bounding box for some region that is
+[04:53 - 05:01] extracted? How circular is it? Okay, so we are going to study all of this in feature extraction,
+[05:01 - 05:07] we will revisit some of this again under feature extraction, is this okay? Now, like we
+[05:07 - 05:13] talked about black in my images, when you come to color image processing, how do you denoise a color
+[05:13 - 05:20] image? Each channel has to be denoised or if it is HSI, how will you denoise it? Most of the
+[05:20 - 05:26] processing for HSI will happen for the eye channel, right? The graze scale intensity image.
+[05:26 - 05:34] Other than let's say negation, for example, we saw how the colors are inverted, H is also rotating.
+[05:37 - 05:44] So, color balancing may require us to move S as well, the saturation. Otherwise, we generally
+[05:44 - 05:54] don't touch H and S as much when we process HSI images in HSI. RGBC and YC and YK processing is
+[05:54 - 06:00] an as if it is a graze scale image. Okay, so with this, we are ready to move on to segmentation.
+[06:00 - 06:08] What is the process of segmentation? We want to divide any given image into spatial region.
+[06:08 - 06:17] Okay, so we are going to look at a bunch of rules that it has to satisfy. I'm going to use the shock.
+[06:17 - 06:24] Okay, so we'll start off with a bunch of rules that we look at. So, what are these spatial regions?
+[06:24 - 06:30] You're fragmenting the entire image into foreground 1, foreground 2 and background. For example,
+[06:30 - 06:39] so let us just take this image. You have 1, 2, 3, 4, foreground regions and 1 background regions.
+[06:39 - 06:45] The union of all these regions gives you the original image. Okay, so any segmentation process
+[06:45 - 06:51] we are looking at, you should be able to put all the components back together or the mass back
+[06:51 - 06:58] together. So, what will the regions actually look like? Sure, you will have five of them.
+[06:58 - 07:03] So, the background mask, generally you don't need a mask to extract out the background. What is
+[07:03 - 07:09] not foreground is background, okay, but we'll just show this. So, you'll have, so this would be region
+[07:09 - 07:16] 0 or region 1, then you would have, okay, so just this alone, since we're sharing to have this.
+[07:16 - 07:22] The reading else is black, it's what it means, right? So, and then you have this. Okay,
+[07:22 - 07:28] generally when we talk about region extraction or segmentation, we're talking about extracting
+[07:28 - 07:34] out foreground, separating it out from other foreground regions and whatever remains is the
+[07:34 - 07:43] background. Is this okay? So, what else can we say about these different regions? If something
+[07:43 - 07:51] has to be called a region, it has to be a connected component. This R i is a connected,
+[07:51 - 07:57] white connected component by default, but working on grayscale images, so we're saying that it's
+[07:57 - 08:04] connected in the sense of if we apply a threshold, it is 1 by 3, or 1 by 3 mask. Okay,
+[08:04 - 08:09] ultimately when we look at it in terms of mask, these are binary, right? So, that region is
+[08:09 - 08:14] connected by some measure. The obvious third,
+[08:21 - 08:28] these are disjoint regions. So, if I, okay, it is possible for something to belong to both R,
+[08:28 - 08:35] 1 and R, 2, there are those sort of segmentations also, but generally if you're calling something,
+[08:35 - 08:42] for example, you have the picture of a beach. If it belongs to the region sand, it cannot also
+[08:42 - 08:49] belong to the region sea and sky, for example, right? It belongs to one and only one class,
+[08:49 - 08:54] if you will. Okay, so that is what this means. The fourth one says,
+[08:55 - 09:08] okay, this is for all i not equal to j and for all i. So, what this means is, this q is called a predicate.
+[09:15 - 09:23] It is a predicate or a homogeneity criteria. What it says is, whatever measure we are defining
+[09:23 - 09:35] the region, there should be no adjacent regions, Rj to a region, R i, okay, R i and Rj adjacent.
+[09:35 - 09:44] Such that that q is true. Let me just explain what it means. If I have, instead of the circle being
+[09:44 - 09:53] like this, let us say that I have an image where I have a circle like this and the triangle like this
+[09:53 - 09:59] and actually the two are connected. As far as the connection is concerned, even though we are
+[09:59 - 10:05] drawing that boundary of a circle and the triangle, they are connected, right? At one or more points.
+[10:05 - 10:11] So, if I were to say that, if I were to talk about an image that looks like this,
+[10:11 - 10:18] just separating it based on what, what will q be? What can I define q to be here to say something
+[10:18 - 10:26] is connected? It is just intensity values, right? It can be intensity values, it can be textures,
+[10:26 - 10:31] it can be some other statistic that we define. In this case, it is just the intensity value.
+[10:31 - 10:39] So, if I define the circle and triangle as two separate regions, there adjacent, I should not have,
+[10:39 - 10:48] in fact, let me put it the other way around. If I were to say union, if I say two regions,
+[10:48 - 10:54] if they are really adjacent and they two separate regions, then I look at their union,
+[10:54 - 11:03] q should be false. So, they are two separate regions q should be false. If they are not two separate
+[11:03 - 11:09] regions, who would end up being true? In which case, R i and R D are not, R i and R D should be called
+[11:09 - 11:17] R k, one region. Who can be the intensity value, can be texture features, it can be any condition
+[11:17 - 11:24] homogeneity criteria. So, when you say something is a region, in instance, in this example,
+[11:24 - 11:32] it is intensity. Now, if I want to say intensity is the actual value, it is either 0 or 1 in our example.
+[11:33 - 11:40] Yes, yes, correct. It does not have to be just intensity. For example, if I have a picture of a beach,
+[11:40 - 11:48] you can easily see that sky can have some clouds, you can have some ocean waves, then you will have
+[11:48 - 11:56] sand particles, maybe you will have some trees. In case of synantic segmentation, you will have
+[11:56 - 12:01] something identified as trees, right? Every part of the tree is not going to be the same,
+[12:01 - 12:09] the tree trunk will be brown, the leaves will have its own, you know, components and so on,
+[12:09 - 12:15] different shades, what by whatever measure I am defining something to be a region, I should not
+[12:15 - 12:22] find an adjacent pixel or an adjacent region, shares the same property, what it means. This okay,
+[12:22 - 12:29] but everyone, yes, yes. So, q is the fact, you can be intensity itself. Who can be any criteria by
+[12:30 - 12:35] which we are saying are the region? Who can intensify? No, no. Intensity values are not true or false,
+[12:36 - 12:43] we are saying that R i union R j, the q of that has to be false, what it means is,
+[12:44 - 12:51] if I look at two regions put together, intensity should not be the same value, like here,
+[12:51 - 12:58] it should not be 1. I should have more than one unique value, or if I am saying average intensity is
+[12:58 - 13:04] within this, it is not within that, it ever makes R i different from other. It is a function, yes,
+[13:05 - 13:11] yes, the function can be anything, so we can either treat, so with, I am just calling it a homogeneity
+[13:11 - 13:19] criteria. So, by whatever definition I say R i is a region, and j should not be an adjacent region
+[13:19 - 13:27] that also has the exact same property, it means. So, the last of these is, anyone guess what else,
+[13:27 - 13:32] actually this should have come before, but else should we say about this?
+[13:34 - 13:39] Just like we are saying that two regions cannot be merged and made into one single region,
+[13:39 - 13:46] that is what it seems, so it is mathematically defined in such a way that if I add one extra pixel
+[13:46 - 13:52] to it, it no longer is a homogeneous region. Similarly, I have to have a definition here,
+[13:53 - 14:02] to first of all say, that few of R i should be true, call i. The sign is, I shouldn't call anything
+[14:02 - 14:08] a spatial region that has subcomponents in it by the definition, there were criteria we are
+[14:08 - 14:15] calling something a region, I should not be able to demarcate and get multiple regions out of
+[14:15 - 14:22] a given region, this sign A. So, with this in mind, let us just look at the overview of what this
+[14:22 - 14:31] entire chapter will look like for us, something, yeah sure. This is a binary image, whatever is shaded
+[14:31 - 14:38] is white and what is not shaded is black, okay, for our understanding. Defining circle as one region,
+[14:38 - 14:45] trying to listen other region, but they are actually touching R i and R j, the union of these two
+[14:45 - 14:51] adjacent regions is also whatever something anything that is one-nazip region.
+[14:52 - 14:58] Because they are connected, this whole thing is one region, I can't have two sub regions here
+[14:58 - 15:03] by that definition, yeah, and adjacent because there are background pixel between, okay, so
+[15:04 - 15:10] an R j has to be so if I say, so there is R not in between R i and R j right in this case,
+[15:10 - 15:19] so it can't be considered for adjacent two. The region can be within, no, the regions can be within,
+[15:19 - 15:26] I can define sub regions within this, not add anything more to it, be adjacent regions,
+[15:26 - 15:33] everything within this is white, can define smaller regions within this and define smaller regions,
+[15:33 - 15:41] but not the R i, one is a specially connected region when put together with the background,
+[15:41 - 15:48] gives back the original image, so what I define as R i should not be the same as some adjacent
+[15:48 - 15:55] adjacent. So we will actually see the application of this when we work on some problems or see what
+[15:55 - 16:01] kind of method satisfies these properties, right. So the first of these, these are already
+[16:01 - 16:08] familiar with most of them, we are going to talk about detecting points, lines and edges,
+[16:08 - 16:14] defining regions based on these. So the time if you have kind of, so if you are seeing three
+[16:14 - 16:22] or both or some sort of entities, it has edges, right, that define it. The edges are the first
+[16:22 - 16:26] things if you are going to see what you have already seen, okay, so starting from what you know,
+[16:27 - 16:33] the second thing that we are going to be looking at are this, hold the image. Obviously there is
+[16:33 - 16:39] some basic global threshold which we have been applying, the entire image you look at it and apply
+[16:39 - 16:45] one threshold, there is a better way to apply a threshold, so you can look at local regions and
+[16:45 - 16:52] start applying specific thresholds, you can look at what is the distribution, how many pixels you
+[16:52 - 16:57] start looking at histograms and seeing if I have to divide it into four ground background where
+[16:57 - 17:03] best will the line lie. And if I want to have two regions, three regions and so on, so histogram
+[17:03 - 17:10] base thresholding is possible, in have variable thresholds, variable neighborhood regions and so on,
+[17:10 - 17:17] I can adapt it a whole lot, this is all to do with thresholding. Third, this is region-based
+[17:17 - 17:25] thresholding, start off with seed points and see I keep growing the seed till it touches another
+[17:25 - 17:30] region. This is like saying I started with the seed, how many pixels are connected to this
+[17:30 - 17:37] breadth first, depth first, whatever you keep adding pixels to this region, until you hit a non-region
+[17:37 - 17:44] pixel, non-similar pixel at which point you give a new, you treat that as a new seed and start
+[17:44 - 17:50] growing from there. So this is still region-growing approaches, also have something called
+[17:50 - 17:57] region splitting merging. Whenever you have start from a pixel and grow to image, obviously you
+[17:57 - 18:03] have start from the image and split, so this is like a grid wise, you are cutting up the image into
+[18:03 - 18:11] portions and checking if these independent or homogeneous or not, if they are not homogeneous,
+[18:11 - 18:19] split it further, let's split until you end up with homogeneous regions. So, sort of doing it
+[18:19 - 18:26] so evenly, we can also use techniques that we already know with this clustering, right?
+[18:26 - 18:32] We're going to see how image can be segmented using clustering, we can also use the concept of
+[18:32 - 18:41] super pixels, it's so very important aspect of image processing is an image can be treated as a graph.
+[18:41 - 18:48] So, you process images, so how do you first of all convert an image to a graph representation
+[18:48 - 18:55] and how do you apply algorithm on it is an entire chapter by itself, we're just going to look at
+[18:56 - 19:03] some actually one popular segmentation technique that's graph. The last portion, morphological
+[19:03 - 19:09] watershed only is in your syllabus, text they cover graph cut, we're going to touch upon this,
+[19:09 - 19:16] so you get that flavor of how images can be viewed as graph, strictly speaking that algorithm is not
+[19:16 - 19:23] in your syllabus. So, with this we are ready to take on the first segmentation, is this okay,
+[19:23 - 19:28] are there any questions on the background? Someone really quickly tell me what are the different
+[19:28 - 19:35] types of edges we studied, can we find edges, what is the difference between an edge and a line,
+[19:35 - 19:38] let's start with what is the difference between an edge and a line, the earth,
+[19:40 - 19:48] the closed line, okay, line, you haven't only what is a line then you have to define lines for this,
+[19:49 - 19:55] okay, so edge is an interface between two homogeneous regions, right, a black region, a white region,
+[19:55 - 20:02] there is that interface gives us an edge, very good, then contrast can give us an edge,
+[20:03 - 20:10] an intensity, change in contrast, yes what else, an edge, do you see edge of, what is this
+[20:10 - 20:15] kind of obfuscation, right, one object in front of another is given edge,
+[20:16 - 20:22] touring can interpret it as something else in terms of distances, but here you are just seeing that
+[20:22 - 20:27] an edge is formed because one object lies in front of the others, okay, what else,
+[20:28 - 20:35] even if it is projected, I am seeing the, yeah it is an edges intensity changes, any interface
+[20:35 - 20:41] between two different intensities is an edge, what are the things that lead to an edge is what we
+[20:41 - 20:48] are discussing, we are not changing the definition of edge, okay, what else, what are the other
+[20:48 - 20:57] things that can lead to an edge, since in frequency, in the spatial domain only, so you guys are all
+[20:57 - 21:03] experts in frequency domain turns out, P is the first thing you guys try, okay, now we are just
+[21:03 - 21:11] talking about spatial domain interpretation of edges for now, okay, so curve surfaces also
+[21:11 - 21:17] wherever it curve, you flatten it, it look like an edge, right, color change is something that's
+[21:17 - 21:24] blue and red again, wherever there is change in contrast, change in color, change in intensity,
+[21:24 - 21:31] mark some boundaries, so we know a lot of conditions that lead to edges, so basically edges
+[21:31 - 21:37] characterized by one side is some shade or texture, on the other side is another shade,
+[21:37 - 21:42] we will get to in a moment, we will just treat it as intensity for now, so one side you have
+[21:42 - 21:48] light, one side you have dark, or this also light and dark anyway, okay, so we want to strip this,
+[21:48 - 21:53] it happen in any side, it is also something that we acknowledge, so we have different directions
+[21:53 - 21:59] to find, we have vertical edges, horizontal edges, diagonal edges, okay, edges are sorted,
+[22:00 - 22:04] what is a line, so is a line different from an edge,
+[22:06 - 22:13] a set line segments, okay, but what is that line, then connected segments, okay, that's absolutely
+[22:13 - 22:20] correct, but how is it connected segments, so what happens on either side of it, you can think of
+[22:20 - 22:27] it as the same shade and there is a thin connected segment of a different shade, it's or yes,
+[22:27 - 22:36] you can interpret it as just also, but essentially in an edge you are saying one side,
+[22:36 - 22:40] so you have some side that is light or dark, however you want to interpret it,
+[22:42 - 22:47] there is a difference, this is an edge, whereas for a line you have a scenario where
+[22:48 - 22:56] both sides it is the same, if you call it side, right, this is the difference between a line
+[22:56 - 23:05] and an edge, this is a point, all sides, it's the same thing, so what leads to a point,
+[23:05 - 23:12] what scenarios will we end up seeing points, so isolated point is the most common scenario,
+[23:12 - 23:17] we have already seen this in morphological processing, right, one white point surrounded
+[23:17 - 23:23] by all black, same as salt noise, which we just saw, you can use majority and clear it off,
+[23:23 - 23:30] erosion and clear it, but we want to detect it, we detect isolated points and pixels,
+[23:31 - 23:38] surrounded by pixels of the opposite shade or a different shade, colors, any of these, right,
+[23:38 - 23:45] because we are not just respecting to binary images alone, so all of these will help detect a point,
+[23:45 - 23:51] what other scenarios leads to points, noise, yeah, noise of course correct,
+[23:52 - 24:00] chauffe table, the edge of a shade, right, point at which two lines meet or two edges meet,
+[24:00 - 24:08] those are also corners, those are also key points for us, what can we use to detect edges,
+[24:08 - 24:16] or let me ask you, what are the different sort of edges that we saw, you can have a constant
+[24:17 - 24:24] scenario where there is no change, so there is no edge at all, so how do we detect the presence of
+[24:24 - 24:31] change, difference, so you can either have first order difference, difference of difference,
+[24:33 - 24:40] you can have left difference, right difference, central difference, what is central difference,
+[24:41 - 24:47] you haven't really seen it, what is left difference, pixels minus the left neighbors,
+[24:47 - 24:52] left difference, pixel minus the right neighbor, right difference, up pixel minus
+[24:53 - 24:59] average of left and right neighbors can be thought of as central difference,
+[24:59 - 25:03] this difference of difference, second order difference in what does that look like,
+[25:03 - 25:09] yeah this is basically if you add, so where is all the coming from,
+[25:10 - 25:15] if you think of Taylor series expansion, this is f of x plus delta x,
+[25:16 - 25:22] f of x, my two factorial, 2 f of x, f of x,
+[25:23 - 25:32] into f of x, or into delta of f of x, or is it, this, no don't remember, minus,
+[25:34 - 25:40] you guys study Taylor series expansion, right somewhere first, okay, so what does it,
+[25:40 - 25:46] what does it look like, split a function into infinite sum, or are you approximating something,
+[25:46 - 25:53] Taylor series approximation, you are approximating, is it, that is, what is it that is trying to
+[25:53 - 26:01] approximate, I will give you a function, so you know f of x, no f at x, you are trying to figure
+[26:01 - 26:07] out what is f at some x plus delta x, right, isn't that what you are approximating,
+[26:07 - 26:16] what is f of x plus delta x, approximated by, you know how f is changing, changes in x,
+[26:16 - 26:21] to be able to approximate what the functional value is, right, that is at the heart of coming up
+[26:21 - 26:31] with the Taylor series approximation, is it f of x plus dash x plus plus, dash, so where is the delta
+[26:33 - 26:40] right, okay, you guys googling Taylor series, what do you find, is the expansion look like,
+[26:40 - 26:47] a leg square, okay, okay, it does not matter, first let us understand what a Taylor series
+[26:48 - 26:53] expansion, and then we look it, is it too small, you know to be ignored and all of that, so what is
+[26:53 - 27:03] this, f of x plus delta x is equal to f of x, is this okay, okay, I you should remember everything,
+[27:03 - 27:09] you studied previously is what we are seeing here, what is it that you found, you can tell me,
+[27:10 - 27:21] we will try in perfect, 1 by 2 factorial f dash x here, 2 x here, so we want to know how much
+[27:21 - 27:27] changing with small changes in x, that is what we are trying to figure out, so what is f dash x for us,
+[27:27 - 27:35] in fact with respect to x, this fine, okay, so what is on the left hand side, what is it approximating,
+[27:35 - 27:45] then, so, f of x plus delta x, okay, okay, let me use this, you will choose, so is this
+[27:45 - 27:53] x or del x, this is x squared or delta x, okay, so if you want to calculate, so let us say,
+[27:53 - 28:01] are you look at the equivalent here, you are looking at how much this delta does not matter which
+[28:01 - 28:10] delta you use, need to say delta x is x plus 1 in our case, what will our f dash x turn out to be,
+[28:12 - 28:21] not 1, it is f of x plus 1 minus 4 x, okay, in fact 2 factorial into f of x into 1 is this,
+[28:21 - 28:31] into f of n, minus of f of x, this is our f dash x, this fine, no, if so, the reason I wanted to show
+[28:31 - 28:38] this is where are those first and second order differences coming from, right, but just trying to,
+[28:38 - 28:44] because these are not, thought of this is coming from continuous calculus, but we are dealing with
+[28:44 - 28:52] digital sets or discrete images, so we cannot say derivative of something can, but it really is
+[28:52 - 28:59] going to end up being approximated by differences, this fine, fine, what is not okay,
+[28:59 - 29:19] okay, yeah, okay, first one is 1 factorial, okay, okay, okay, 1 factorial is 1 anyway,
+[29:19 - 29:31] by 1 factorial, okay, okay, okay, so in our case we sent delta x is 1, so multiplied by 1 is
+[29:31 - 29:43] okay, 1 squared and so on, fine, okay, so then let us look at what, so this is just 1, what is f of
+[29:43 - 29:54] x minus 1 of x plus, so it will be minus dash x, it is okay, we do 1 plus 2, what will we end up with
+[30:00 - 30:11] times f of n, yeah, so the even number turns by 2 factorial, what is f double dash in the second order
+[30:11 - 30:20] derivative, anyway by factorial dash in matter, it is just okay, babe, we are getting the second
+[30:20 - 30:27] order difference from just approximations, but this is what we can use, it is also a difference
+[30:27 - 30:32] of difference, we have already seen the last time, so if we use the first order difference, it can
+[30:32 - 30:39] be left difference, right difference or we said central difference, what are we going to do with this,
+[30:40 - 30:47] how do we detect the presence of any edge, so we sent the absolute, maximum of the absolute
+[30:47 - 30:53] or setting a threshold on the absolute difference, right, on the magnitude itself, second order
+[30:53 - 31:00] difference, what do we do, so crossing is what we saw, we have a change in sign minus 2 plus
+[31:01 - 31:07] you end up collecting some inflection or change, okay, so what are the operators we have seen
+[31:07 - 31:10] for edge detection all yours,

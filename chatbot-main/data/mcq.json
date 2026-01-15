@@ -1,0 +1,137 @@
+
+{
+  "quiz": {
+    "questions": [
+      {
+        "id": 1,
+        "question": "In the context of morphological processing on a binary image of rice grains, what is the primary purpose of an operation like 'clear borders'?",
+        "options": {
+          "A": "To increase the contrast between the grains and the background.",
+          "B": "To remove noise such as salt and pepper speckles from the image.",
+          "C": "To remove any grains that are touching the edge of the image, as they are likely incomplete.",
+          "D": "To fill holes within the rice grains to make them solid objects."
+        },
+        "student_response": "To remove any grains that are touching the edge of the image, as they are likely incomplete.",
+        "correct_response": "To remove any grains that are touching the edge of the image, as they are likely incomplete.",
+        "source": "Transcript"
+      },
+      {
+        "id": 2,
+        "question": "According to the formal definition of image segmentation, what does the condition Q(R_i ∪ R_j) = FALSE for any two adjacent regions R_i and R_j imply?",
+        "options": {
+          "A": "The two regions must be merged into a single, larger region.",
+          "B": "The union of the two regions must form the entire image.",
+          "C": "The two adjacent regions are distinct and should not be merged because they do not share the same homogeneity property.",
+          "D": "Both regions R_i and R_j are considered background."
+        },
+        "student_response": "The two regions must be merged into a single, larger region.",
+        "correct_response": "The two adjacent regions are distinct and should not be merged because they do not share the same homogeneity property.",
+        "source": "Transcript"
+      },
+      {
+        "id": 3,
+        "question": "What is the key difference between a 'line' and an 'edge' in an image?",
+        "options": {
+          "A": "An edge is always straight, whereas a line can be curved.",
+          "B": "A line is an interface between two different regions, while an edge is a thin segment where both sides have the same shade.",
+          "C": "An edge separates two regions of different intensity, while a line is a thin segment of one intensity with the same intensity/shade on both sides of it.",
+          "D": "There is no fundamental difference; the terms are used interchangeably."
+        },
+        "student_response": "An edge is always straight, whereas a line can be curved.",
+        "correct_response": "An edge separates two regions of different intensity, while a line is a thin segment of one intensity with the same intensity/shade on both sides of it.",
+        "source": "Transcript"
+      },
+      {
+        "id": 4,
+        "question": "When using derivatives for edge detection, what is the characteristic feature of the second-order derivative that is used to locate an edge?",
+        "options": {
+          "A": "A peak or maximum value in its magnitude.",
+          "B": "A constant non-zero value along the edge.",
+          "C": "A zero-crossing, which indicates an inflection point or a change in sign.",
+          "D": "A negative value throughout the entire edge region."
+        },
+        "student_response": "A peak or maximum value in its magnitude.",
+        "correct_response": "A zero-crossing, which indicates an inflection point or a change in sign.",
+        "source": "Transcript"
+      },
+      {
+        "id": 5,
+        "question": "In the rules of image segmentation, what does the 'predicate' or 'homogeneity criteria' (denoted as Q) represent?",
+        "options": {
+          "A": "A measure of the total number of pixels in a region.",
+          "B": "A condition or set of properties (like intensity, color, or texture) that all pixels within a single region must satisfy.",
+          "C": "A function that always returns the color black or white.",
+          "D": "The geometric shape of the region's boundary."
+        },
+        "student_response": "A measure of the total number of pixels in a region.",
+        "correct_response": "A condition or set of properties (like intensity, color, or texture) that all pixels within a single region must satisfy.",
+        "source": "Transcript"
+      },
+      {
+        "id": 6,
+        "question": "Based on the Taylor series expansion for a 1D function f(x), what is the correct formula for the second-order central difference, used to approximate the second derivative?",
+        "options": {
+          "A": "f(x+1) - f(x-1)",
+          "B": "f(x+1) - 2f(x) + f(x-1)",
+          "C": "f(x) - f(x-1)",
+          "D": "0.5 * [f(x+1) + f(x-1)]"
+        },
+        "student_response": "f(x+1) - f(x-1)",
+        "correct_response": "f(x+1) - 2f(x) + f(x-1)",
+        "source": "Textbook"
+      },
+      {
+        "id": 7,
+        "question": "The segmentation condition ∪(i=1 to n) R_i = R means that:",
+        "options": {
+          "A": "All segmented regions must be disconnected from each other.",
+          "B": "Every pixel in the image must be assigned to a region, ensuring the segmentation is complete.",
+          "C": "Each region must contain the same number of pixels.",
+          "D": "The number of regions 'n' must be greater than the number of pixels in the image 'R'."
+        },
+        "student_response": "All segmented regions must be disconnected from each other.",
+        "correct_response": "Every pixel in the image must be assigned to a region, ensuring the segmentation is complete.",
+        "source": "Textbook"
+      },
+      {
+        "id": 8,
+        "question": "For detecting isolated points in an image, which second-derivative based operator, represented by a 3x3 kernel with -8 in the center and 1s elsewhere, is typically used?",
+        "options": {
+          "A": "The Sobel operator",
+          "B": "The Prewitt operator",
+          "C": "The Laplacian operator",
+          "D": "The Roberts operator"
+        },
+        "student_response": "The Sobel operator",
+        "correct_response": "The Laplacian operator",
+        "source": "Textbook"
+      },
+      {
+        "id": 9,
+        "question": "For denoising a binary (black and white) image with salt-and-pepper noise, the 'majority' morphological operation is effective. How does it work for a 3x3 neighborhood?",
+        "options": {
+          "A": "It calculates the average intensity and sets the center pixel to the closest value (0 or 1).",
+          "B": "It inverts the value of the center pixel.",
+          "C": "It sets the center pixel to 1 if more than half of its neighbors are 1, and to 0 otherwise.",
+          "D": "It erodes the image if the center pixel is 1 and dilates it if the center pixel is 0."
+        },
+        "student_response": "It calculates the average intensity and sets the center pixel to the closest value (0 or 1).",
+        "correct_response": "It sets the center pixel to 1 if more than half of its neighbors are 1, and to 0 otherwise.",
+        "source": "Web"
+      },
+      {
+        "id": 10,
+        "question": "What is a primary characteristic of edges produced by first-order derivatives compared to those from second-order derivatives?",
+        "options": {
+          "A": "First-order derivatives produce thinner edges.",
+          "B": "First-order derivatives are less sensitive to noise.",
+          "C": "First-order derivatives generally produce thicker edges.",
+          "D": "First-order derivatives only work on vertical edges."
+        },
+        "student_response": "First-order derivatives are less sensitive to noise.",
+        "correct_response": "First-order derivatives generally produce thicker edges.",
+        "source": "Web"
+      }
+    ]
+  }
+}
