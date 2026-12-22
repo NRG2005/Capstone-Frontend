@@ -1,24 +1,39 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
+# ── Environments & secrets ──────────────────────────────────────────────────
+.env
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.pyc
 
-node_modules
-dist
-dist-ssr
-*.local
+# ── Runtime data: databases, uploads, generated videos, job state ───────────
+data/
+logs/
 
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
+# ── The teacher's voice: a real person's voice — never published ────────────
+models/
+
+# ── Course videos in the portal's public folder (large — keep out of git) ───
+frontend/public/*.mp4
+
+# ── Build output ────────────────────────────────────────────────────────────
+frontend/dist/
+dist/
+build/
+
+# ── Editors / OS ────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+._*
+Thumbs.db
+npm-debug.log*
+
+# ── Not for the public repo ─────────────────────────────────────────────────
+.claude/
+# generated sample narrated in the teacher's cloned voice (a real person's voice)
+docs/samples/*.mp4
+# instructor's lecture decks and the team report (contains student IDs)
+frontend/public/*.pptx
+docs/report/Capstone_Phase2_Report.*

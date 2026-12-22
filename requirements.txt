@@ -1,0 +1,99 @@
+# ════════════════════════════════════════════════════════════════════════════
+# One Python environment for the whole platform (Python 3.11).
+#
+#   python3.11 -m venv .venv && source .venv/bin/activate
+#   pip install -r requirements.txt
+#
+# System tools (not pip):  ffmpeg, poppler (pdf2image), pango (PDF export);
+# optional: LaTeX (Manim MathTex), Ollama (lecture-topic generator).
+# For NVIDIA GPUs install the CUDA build of torch first:
+#   pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu126
+# ════════════════════════════════════════════════════════════════════════════
+
+# ── Web / API ───────────────────────────────────────────────────────────────
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+sse-starlette>=2.1
+websockets>=12
+httpx>=0.27
+requests>=2.31
+python-dotenv>=1.0
+pydantic>=2.7
+pydantic-settings>=2.2
+
+# ── LLM providers (Groq / Gemini / OpenAI-compatible) + web search ──────────
+groq>=0.11
+openai>=1.40
+google-generativeai==0.8.5
+langchain>=0.3.28,<0.4
+langchain-core>=0.3.84,<0.4
+langchain-community>=0.3.31,<0.4
+langgraph>=0.6.11,<0.7
+langchain-google-genai==2.0.10
+langchain-groq>=0.3.8,<0.4
+langchain-tavily>=0.2.12
+tavily-python>=0.7
+
+# ── Chatbot RAG (Supabase + pgvector) ───────────────────────────────────────
+supabase>=2.28
+sentence-transformers>=5.1
+
+# ── Documents / media (AV summary, assignments, uploads) ────────────────────
+PyPDF2>=3.0
+pymupdf>=1.24
+python-pptx>=0.6.23
+python-docx>=1.1
+nbformat>=5.10
+markdown>=3.6
+weasyprint>=62 ; platform_system != "Windows"
+pypandoc-binary>=1.13
+pdf2image>=1.16.3
+Pillow>=10.4
+numpy>=1.26
+pydub>=0.25.1
+sqlalchemy>=2.0
+sqlite-vec>=0.1.6
+fastembed>=0.8
+manim>=0.18.1            # animated diagrams / topic videos (needs cairo + pango; LaTeX for MathTex)
+
+# ── Speech: STT + VAD (voice agent) ─────────────────────────────────────────
+faster-whisper>=1.2.1
+webrtcvad>=2.0.10
+setuptools<81            # webrtcvad still imports pkg_resources
+edge-tts>=7.3.1          # fallback voice when the teacher model is unavailable
+
+# ── Teacher voice (fine-tuned F5-TTS, code vendored in backend/voice/vendor) ─
+torch>=2.4
+torchaudio>=2.4
+torchcodec
+accelerate>=0.33
+ema-pytorch>=0.5.2
+einops
+einx
+vocos
+x-transformers>=1.31.14
+torchdiffeq
+cached-path
+omegaconf
+hydra-core>=1.3
+pypinyin
+rjieba
+unidecode
+num2words
+soundfile
+librosa
+safetensors
+tqdm
+tomli
+matplotlib
+certifi
+
+# ── Lecture summarizer (video cleaner + topic segmentation) ─────────────────
+av>=14
+ctranslate2>=4.8
+transformers==5.16.1      # the version the notebook was validated with
+sentencepiece==0.2.0      # newer builds need protobuf>=6, which the Gemini packages forbid (GLiNER's tokenizer breaks)
+gliner
+nvidia-cublas-cu12 ; sys_platform == "linux"
+nvidia-cudnn-cu12 ; sys_platform == "linux"

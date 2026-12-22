@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    /* Primary: Blue theme */
+    --primary: 206 83% 35%; /* #0f63a2 - Your requested blue */
+    --primary-foreground: 0 0% 100%; /* white */
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 206 83% 35%; /* Same blue for focus rings */
+    --radius: 0.5rem;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    /* Table styling with blue theme */
+    --table-header: 206 83% 35%; /* Blue header */
+    --table-row-alt: 206 20% 97%; /* Light blue alternating rows */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    /* Tool-module palette (see tailwind.config.ts) — mapped onto the portal tokens above */
+    --ink-950: var(--background);   --ink-900: var(--card);        --ink-850: 210 40% 96%;
+    --ink-800: 210 36% 93%;         --ink-750: 210 32% 90%;         --ink-700: 214 28% 86%;
+    --ink-600: 214 20% 72%;
+    --fog-50: 222 47% 11%;          --fog-100: 222 47% 13%;         --fog-200: 222 35% 20%;
+    --fog-300: 215 25% 27%;         --fog-400: 215 19% 35%;         --fog-500: 215 16% 44%;
+    --fog-600: 215 14% 55%;
+    --brand-300: 206 83% 28%;       --brand-400: 206 83% 35%;       --brand-500: 206 83% 30%;
+    --brand-600: 206 83% 25%;
+    --plum-300: 262 55% 38%;        --plum-400: 262 60% 50%;        --plum-500: 262 55% 45%;
+    --lagoon-300: 173 80% 24%;      --lagoon-400: 173 75% 32%;      --lagoon-500: 173 70% 28%;
+    --danger: 0 72% 48%;            --warn: 32 90% 42%;             --ok: 160 80% 30%;
+  }
+
+  .dark {
+    --ink-950: var(--background); --ink-900: 222 47% 8%; --ink-850: 217 33% 14%; --ink-800: 217 30% 17%;
+    --ink-750: 217 28% 21%; --ink-700: 217 25% 26%; --ink-600: 217 20% 38%;
+    --fog-50: 210 40% 98%; --fog-100: 210 36% 94%; --fog-200: 214 28% 86%; --fog-300: 215 22% 74%;
+    --fog-400: 215 18% 64%; --fog-500: 215 16% 55%; --fog-600: 215 14% 44%;
+    --brand-300: 206 83% 68%; --brand-400: 206 83% 55%; --brand-500: 206 83% 45%; --brand-600: 206 83% 38%;
+    --plum-300: 262 90% 82%; --plum-400: 262 83% 70%; --plum-500: 262 70% 62%;
+    --lagoon-300: 173 70% 65%; --lagoon-400: 173 65% 48%; --lagoon-500: 173 65% 40%;
+    --danger: 0 80% 66%; --warn: 38 92% 56%; --ok: 160 70% 48%;
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    /* Primary: Brighter blue for dark mode */
+    --primary: 206 83% 50%; /* Brighter blue */
+    --primary-foreground: 222.2 84% 4.9%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 206 83% 60%; /* Brighter blue for focus rings */
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    /* Table styling for dark mode */
+    --table-header: 206 83% 40%; /* Darker blue header */
+    --table-row-alt: 217.2 32.6% 20%; /* Dark blue alternating rows */
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 94.1%;
+    --sidebar-primary-foreground: 240 5.9% 10%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* ── Tool-module utilities (AV summary, lecture summarizer, assignment generator) ───────────── */
+@layer utilities {
+  .display { font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; }
+  .display em { font-style: normal; color: hsl(var(--brand-400)); }
+  .eyebrow {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    color: hsl(var(--fog-600));
+  }
+  .scrollbar-thin { scrollbar-width: thin; scrollbar-color: hsl(var(--ink-700)) transparent; }
+  .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: hsl(var(--ink-700)); border-radius: 6px; }
+  .animate-drift { animation: drift 22s ease-in-out infinite; }
+  .animate-breathe { animation: breathe 2.4s ease-in-out infinite; }
+  .shimmer { position: relative; overflow: hidden; }
+  .shimmer::after {
+    content: ''; position: absolute; inset: 0; transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, hsl(var(--fog-100) / 0.06), transparent);
+    animation: shimmer 1.8s ease-in-out infinite;
+  }
+  .lit { position: relative; }
+  .glass { background: hsl(var(--ink-850) / 0.85); backdrop-filter: blur(14px) saturate(140%); }
+  .rule { height: 1px; background: linear-gradient(90deg, transparent, hsl(var(--ink-700)) 15%, hsl(var(--ink-700)) 85%, transparent); }
+}
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(3%, -4%, 0) scale(1.06); }
+  66% { transform: translate3d(-3%, 3%, 0) scale(0.96); }
+}
+@keyframes breathe { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .animate-drift, .animate-breathe, .shimmer::after { animation: none; }
+}

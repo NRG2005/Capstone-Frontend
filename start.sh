@@ -1,79 +1,61 @@
-#!/bin/bash
+#!/usr/bin/env bash
+# One command to run the whole platform (backend API + portal).
+#
+#   ./start.sh           development: API on :8000 with auto-reload, portal on :5173   (default)
+#   ./start.sh prod      builds the portal and serves everything from :8000
+#   ./start.sh api       API only
+#   ./start.sh setup     create the Python environment and install the portal packages, then exit
+#
+# Everything is configured by the single .env file in this folder (see .env.example).
+set -euo pipefail
+cd "$(dirname "$0")"
 
-# Startup script for the University Portal with Chatbot Integration
+MODE="${1:-dev}"
+PY="${PYTHON:-python3.11}"
 
-echo "🚀 Starting University Portal with AI Chatbot Integration"
-echo "=================================================="
-
-# Check if Python is installed
-if ! command -v python3 &> /dev/null; then
-    echo "❌ Python 3 is not installed. Please install Python 3 first."
-    exit 1
-fi
-
-# Check if Node.js is installed
-if ! command -v node &> /dev/null; then
-    echo "❌ Node.js is not installed. Please install Node.js first."
-    exit 1
-fi
-
-# Install Python dependencies for chatbot API
-echo "📦 Installing Python dependencies for chatbot API..."
-pip3 install -r requirements_api.txt
-
-# Install Node.js dependencies for React app
-echo "📦 Installing Node.js dependencies for React app..."
-npm install
-
-# Create .env file for chatbot if it doesn't exist
-if [ ! -f .env ]; then
-    echo "🔧 Creating .env file for chatbot configuration..."
-    cat > .env << EOF
-# Chatbot Configuration
-GOOGLE_API_KEY=your_google_api_key_here
-TAVILY_API_KEY=your_tavily_api_key_here
-TYPING_DELAY=0.1
-EOF
-    echo "⚠️  Please update the .env file with your API keys:"
-    echo "   - GOOGLE_API_KEY: Get from https://makersuite.google.com/app/apikey"
-    echo "   - TAVILY_API_KEY: Get from https://tavily.com/"
-    echo ""
-fi
-
-# Start Flask API server in background
-echo "🤖 Starting Flask API server for chatbot..."
-python3 chatbot_api.py &
-FLASK_PID=$!
-
-# Wait a moment for Flask to start
-sleep 3
-
-# Start React development server
-echo "⚛️  Starting React development server..."
-npm run dev &
-REACT_PID=$!
-
-echo ""
-echo "✅ Both servers are starting up!"
-echo ""
-echo "🌐 React App: http://localhost:8080"
-echo "🤖 Chatbot API: http://localhost:5000"
-echo ""
-echo "📝 To stop both servers, press Ctrl+C"
-echo ""
-
-# Function to cleanup on exit
-cleanup() {
-    echo ""
-    echo "🛑 Shutting down servers..."
-    kill $FLASK_PID 2>/dev/null
-    kill $REACT_PID 2>/dev/null
-    echo "✅ Servers stopped."
-    exit 0
+setup() {
+  if [ ! -f .env ]; then
+    cp .env.example .env
+    echo "Created .env from .env.example — add your API keys to it."
+  fi
+  if [ ! -x .venv/bin/python ]; then
+    command -v "$PY" >/dev/null || { echo "Python 3.11 not found (brew install python@3.11, or PYTHON=python3 ./start.sh)"; exit 1; }
+    echo "Creating the Python environment (.venv) — this installs PyTorch and friends, it takes a while..."
+    "$PY" -m venv .venv
+    .venv/bin/python -m pip install --upgrade pip
+    .venv/bin/python -m pip install -r requirements.txt
+  fi
+  if [ ! -d frontend/node_modules ]; then
+    echo "Installing portal packages..."
+    (cd frontend && npm install)
+  fi
+  command -v ffmpeg >/dev/null || echo "WARNING: ffmpeg not found — video and audio features need it (brew install ffmpeg)."
 }
 
-# Set trap to cleanup on script exit
-trap cleanup SIGINT SIGTERM
+setup
+[ "$MODE" = "setup" ] && { echo "Setup complete."; exit 0; }
 
-# Wait for both processes
-wait
+mkdir -p logs
+API=(.venv/bin/python -W ignore -m uvicorn backend.main:app --host 0.0.0.0 --port 8000)
+
+case "$MODE" in
+  api)
+    exec "${API[@]}"
+    ;;
+  prod)
+    (cd frontend && npm run build)
+    echo "Platform: http://localhost:8000"
+    exec "${API[@]}"
+    ;;
+  dev)
+    "${API[@]}" --reload --reload-dir backend 2>&1 | tee logs/backend.log &
+    API_PID=$!
+    trap 'kill $API_PID 2>/dev/null || true' EXIT INT TERM
+    echo "API:    http://localhost:8000  (docs: /docs)"
+    echo "Portal: http://localhost:5173"
+    cd frontend && npm run dev
+    ;;
+  *)
+    echo "Usage: ./start.sh [dev|prod|api|setup]"; exit 1
+    ;;
+esac
